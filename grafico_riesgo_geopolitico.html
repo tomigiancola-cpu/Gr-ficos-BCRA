@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesgo geopolítico global y coerción económica, 2000–2026</title>
+<style>
+.viz-root{
+  color-scheme:light;
+  --surface:#ffffff; --surface-2:#f6f6f4; --ink:#191919; --ink-2:#555555; --ink-3:#7a7a7a;
+  --grid:#e7e7e4; --rule:#d9d9d4; --accent:#b8321f;
+  --s-san:#f47230; --s-mil:#257de0; --s-dip:#00b894; --s-ter:#f2a600; --s-otr:#6a4ce2;
+  --line:#1d2b3a;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--surface); max-width:780px; margin:0 auto; padding:20px 16px 16px;
+  -webkit-font-smoothing:antialiased; line-height:1.4;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:27px;line-height:1.18;margin:0 0 8px;letter-spacing:-.01em}
+.dek{font-size:15.5px;color:var(--ink-2);margin:0 0 16px;max-width:680px}
+.kpis{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin:0 0 18px}
+.kpi{padding:10px 12px 11px 0}
+.kpi+.kpi{padding-left:14px;border-left:1px solid var(--rule)}
+.kpi b{display:block;font-family:Georgia,serif;font-size:30px;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);margin-bottom:12px}
+.tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px 8px 0;margin-right:18px;font:inherit;font-size:14.5px;font-weight:600;color:var(--ink-3);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab:focus-visible,.seg button:focus-visible,.evnav button:focus-visible{outline:2px solid var(--s-mil);outline-offset:2px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 8px;font-size:13px;color:var(--ink-2)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg button{appearance:none;border:0;background:#fff;font:inherit;font-size:12.5px;padding:5px 10px;color:var(--ink-2);cursor:pointer}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chk{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+.chk input{accent-color:var(--s-san);width:15px;height:15px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink-2);margin:2px 0 6px}
+.legend i{display:inline-block;vertical-align:-1px;margin-right:6px}
+.legend .ln{width:16px;height:0;border-top:2px solid var(--line);vertical-align:3px}
+.legend .bx{width:11px;height:11px;border-radius:2px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font-family:inherit}
+.ax{font-size:11.5px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--rule);box-shadow:0 4px 14px rgba(0,0,0,.08);border-radius:6px;padding:8px 10px;font-size:12.5px;min-width:150px;opacity:0;transition:opacity .1s;z-index:3}
+.tip .h{font-weight:700;margin-bottom:4px;color:var(--ink)}
+.tip .r{display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--ink-2);line-height:1.55}
+.tip .r b{color:var(--ink);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.tip .r i{display:inline-block;width:12px;height:0;border-top:2px solid}
+.ev{cursor:pointer;outline:none}
+.ev circle{transition:r .12s}
+.ev:focus-visible circle.ring{stroke:var(--s-mil);stroke-width:3}
+.card{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:start;background:var(--surface-2);border-left:3px solid var(--accent);padding:11px 14px;margin-top:8px;min-height:92px}
+.card .when{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-family:Georgia,serif;font-size:17px;margin:2px 0 3px;line-height:1.25}
+.card p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.card .stat{font-size:12.5px;color:var(--ink);margin-top:5px}
+.evnav{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3);white-space:nowrap}
+.evnav button{appearance:none;border:1px solid var(--rule);background:#fff;border-radius:50%;width:30px;height:30px;font-size:15px;line-height:1;cursor:pointer;color:var(--ink)}
+.hint{font-size:12px;color:var(--ink-3);margin:6px 0 0}
+details{border-top:1px solid var(--rule);padding:9px 0;font-size:13.5px;color:var(--ink-2)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:13.5px}
+details p{margin:8px 0 0}
+.tbl{max-height:320px;overflow:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:#fff;color:var(--ink-2);font-weight:600}
+footer{font-size:11.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+footer a{color:var(--ink-2)}
+.dl{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--ink-2);text-decoration:underline;cursor:pointer}
+[hidden]{display:none!important}
+@media (max-width:560px){
+  h1{font-size:22px}.dek{font-size:14.5px}
+  .kpi b{font-size:23px}.kpi span{font-size:11.5px}
+  .tab{font-size:13.5px;margin-right:12px}
+  .card{grid-template-columns:1fr}.evnav{justify-content:flex-end}
+}
+@media (forced-colors:active){.tab[aria-selected="true"]{border-bottom-color:CanvasText}}
+</style>
+</head>
+<body>
+<div class="viz-root" id="root">
+  <p class="kicker">Geoeconomía · Riesgo global</p>
+  <h1 style="margin-bottom:14px">Riesgo geopolítico global y peso de las sanciones y los aranceles, 2000–2026</h1>
+
+
+  <div class="tabs" role="tablist" aria-label="Vistas del gráfico">
+    <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">1 · La tensión en el tiempo</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">2 · De qué está hecha</button>
+  </div>
+
+  <section id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Período">
+        <button data-r="2000" aria-pressed="true">2000–2026</button>
+        <button data-r="2015" aria-pressed="false">2015–2026</button>
+        <button data-r="2022" aria-pressed="false">Desde 2022</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="showSan" checked> Mostrar el componente económico</label>
+    </div>
+    <div class="legend" id="lg1">
+      <span><i class="ln"></i>Índice total (mensual)</span>
+      <span id="lgSan"><i class="bx" style="background:var(--s-san)"></i>Sanciones y coerción económica</span>
+      <span><i class="ln" style="border-top:1.5px dashed var(--ink-2)"></i>100 = nivel normal (promedio 1985–2019)</span>
+      <span><i class="ln" style="border-top:2px dashed var(--accent)"></i>Promedio desde feb-2022: <b id="lgPost" style="color:var(--ink)"></b></span>
+    </div>
+    <div class="chart" id="c1"><svg aria-labelledby="c1t" role="img"><title id="c1t">Índice mensual de riesgo geopolítico, enero de 2000 a octubre de 2026, con hitos numerados</title></svg><div class="tip" aria-hidden="true"></div></div>
+    <div class="card" aria-live="polite">
+      <div>
+        <div class="when" id="evWhen"></div>
+        <h3 id="evTitle"></h3>
+        <p id="evText"></p>
+        <div class="stat" id="evStat"></div>
+      </div>
+      <div class="evnav">
+        <button id="evPrev" aria-label="Hito anterior">‹</button>
+        <span id="evCount"></span>
+        <button id="evNext" aria-label="Hito siguiente">›</button>
+      </div>
+    </div>
+    <p class="hint">Tocá los círculos numerados o usá las flechas para recorrer los hitos. Pasá el cursor sobre la curva para ver el valor de cada mes.</p>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Unidad">
+        <button data-u="pts" aria-pressed="true">Puntos del índice</button>
+        <button data-u="pct" aria-pressed="false">% del total</button>
+      </div>
+    </div>
+    <div class="legend" id="lg2"></div>
+    <div class="chart" id="c2"><svg aria-labelledby="c2t" role="img"><title id="c2t">Composición anual del índice de riesgo geopolítico por tipo de evento, 2000 a 2026</title></svg><div class="tip" aria-hidden="true"></div></div>
+    <p class="hint">Promedio anual de cada componente. La suma de las barras es el índice total. 2026: promedio de enero a octubre. “Otros” incluye guerras civiles, amenazas nucleares y golpes de Estado.</p>
+  </section>
+
+
+  <footer>
+    <b>Fuente:</b> Índice AI-GPR (Iacoviello y Tong, Reserva Federal de EE.UU.). Datos a octubre de 2026. 100 = promedio 1985–2019.
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var DATA = {"m":{"d":["2000-01","2000-02","2000-03","2000-04","2000-05","2000-06","2000-07","2000-08","2000-09","2000-10","2000-11","2000-12","2001-01","2001-02","2001-03","2001-04","2001-05","2001-06","2001-07","2001-08","2001-09","2001-10","2001-11","2001-12","2002-01","2002-02","2002-03","2002-04","2002-05","2002-06","2002-07","2002-08","2002-09","2002-10","2002-11","2002-12","2003-01","2003-02","2003-03","2003-04","2003-05","2003-06","2003-07","2003-08","2003-09","2003-10","2003-11","2003-12","2004-01","2004-02","2004-03","2004-04","2004-05","2004-06","2004-07","2004-08","2004-09","2004-10","2004-11","2004-12","2005-01","2005-02","2005-03","2005-04","2005-05","2005-06","2005-07","2005-08","2005-09","2005-10","2005-11","2005-12","2006-01","2006-02","2006-03","2006-04","2006-05","2006-06","2006-07","2006-08","2006-09","2006-10","2006-11","2006-12","2007-01","2007-02","2007-03","2007-04","2007-05","2007-06","2007-07","2007-08","2007-09","2007-10","2007-11","2007-12","2008-01","2008-02","2008-03","2008-04","2008-05","2008-06","2008-07","2008-08","2008-09","2008-10","2008-11","2008-12","2009-01","2009-02","2009-03","2009-04","2009-05","2009-06","2009-07","2009-08","2009-09","2009-10","2009-11","2009-12","2010-01","2010-02","2010-03","2010-04","2010-05","2010-06","2010-07","2010-08","2010-09","2010-10","2010-11","2010-12","2011-01","2011-02","2011-03","2011-04","2011-05","2011-06","2011-07","2011-08","2011-09","2011-10","2011-11","2011-12","2012-01","2012-02","2012-03","2012-04","2012-05","2012-06","2012-07","2012-08","2012-09","2012-10","2012-11","2012-12","2013-01","2013-02","2013-03","2013-04","2013-05","2013-06","2013-07","2013-08","2013-09","2013-10","2013-11","2013-12","2014-01","2014-02","2014-03","2014-04","2014-05","2014-06","2014-07","2014-08","2014-09","2014-10","2014-11","2014-12","2015-01","2015-02","2015-03","2015-04","2015-05","2015-06","2015-07","2015-08","2015-09","2015-10","2015-11","2015-12","2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"t":[71.79,79.49,64.15,65.3,76.38,71.29,61.16,54.74,56.8,85.32,50.65,55.69,53.15,61.07,61.54,74.66,70.8,76.1,77.52,70.26,262.59,243.16,187.45,156.47,112.13,110.92,122.56,134.07,117.75,116.33,97.58,106.32,135.03,142.94,121.9,126.92,138.18,166.03,245.09,199.99,111.87,108.87,109.48,105.33,102.33,89.2,101.71,109.31,85.5,92.3,103.7,116.01,120.21,110.56,97.74,110.78,107.09,91.02,101.95,90.35,82.01,77.8,75.08,62.75,78.13,72.47,99.25,87.08,59.23,64.8,71.81,81.18,73.17,81.69,75.78,76.69,79.25,85.79,118.35,122.28,97.05,90.43,90.63,99.78,93.93,88.82,78.28,85.3,98.17,91.0,95.08,73.13,83.58,77.13,77.63,80.53,81.59,87.03,84.04,80.14,75.71,80.42,88.09,98.92,80.21,64.95,76.68,92.53,85.32,77.27,80.42,81.18,84.84,96.27,88.88,86.3,91.3,88.44,86.8,100.79,104.68,95.17,93.46,91.49,109.31,106.34,97.73,96.3,91.95,85.75,105.44,102.88,104.25,132.47,143.18,123.0,125.6,117.71,100.63,101.45,111.15,99.51,100.94,107.82,96.3,105.68,104.79,91.57,104.46,91.42,90.63,87.34,101.94,92.63,79.74,84.33,89.21,86.96,83.03,109.99,93.34,88.76,81.37,106.65,118.48,88.12,89.34,92.9,99.21,98.96,127.36,100.67,105.86,124.05,143.14,131.36,138.7,105.47,94.14,115.05,127.56,117.94,112.11,111.91,103.42,105.4,119.21,104.05,114.93,103.79,154.83,139.17,117.86,96.14,109.98,88.85,82.07,102.62,119.38,94.89,106.37,90.12,91.33,133.27,114.25,126.44,109.7,133.37,121.85,120.42,110.93,127.5,98.62,107.23,98.14,96.78,98.07,91.56,121.87,115.59,117.29,107.09,120.03,97.8,82.77,114.17,94.73,105.94,107.0,98.23,99.74,96.67,108.75,113.23,101.63,139.81,105.07,124.81,98.24,96.49,146.39,87.73,61.93,42.36,63.57,63.83,73.02,79.64,78.64,68.29,65.07,72.59,80.75,74.85,79.37,78.84,91.65,75.52,81.83,131.44,96.74,78.64,80.22,82.46,99.78,187.43,318.93,211.9,153.44,142.16,144.37,162.19,141.02,153.47,137.04,144.59,119.94,157.36,132.63,134.28,119.75,123.59,124.44,112.79,117.35,242.19,193.7,173.86,161.94,174.52,142.41,172.93,174.4,128.28,138.87,163.36,163.06,163.78,141.74,170.84,168.78,181.79,187.92,179.63,172.98,212.69,151.5,154.08,164.41,174.93,132.3,163.92,198.58,145.92,279.84,232.36,192.7,176.09,172.17,151.58,179.3,162.13],"s":[0.69,2.34,1.79,1.07,0.88,1.38,1.89,1.19,2.04,1.87,1.41,2.74,1.58,1.85,1.81,0.84,1.88,2.23,1.92,1.08,2.18,1.73,1.58,2.9,1.73,1.24,2.49,1.98,2.9,0.68,1.0,1.59,0.91,1.22,1.03,1.19,0.69,0.7,0.77,1.77,1.9,1.42,1.31,1.38,1.02,1.64,2.06,1.24,0.71,0.8,1.02,0.72,1.1,0.33,1.67,0.52,1.66,0.77,1.01,0.59,0.7,0.96,0.57,0.57,0.47,0.16,0.48,0.19,0.18,1.09,0.46,0.32,0.69,1.34,1.16,1.34,1.31,0.36,0.75,1.19,1.38,3.83,0.67,1.62,0.56,1.03,1.97,1.44,2.25,1.18,0.89,1.34,2.02,2.46,1.36,1.43,1.87,1.08,0.56,0.4,0.19,1.82,2.01,0.83,0.7,0.62,0.35,0.74,0.5,0.31,0.71,0.7,0.1,2.49,1.09,0.73,2.16,1.51,0.75,1.63,1.94,1.66,2.7,2.3,1.68,4.95,2.44,2.28,1.82,1.51,0.54,1.65,1.56,2.3,1.62,0.96,1.93,1.69,1.44,1.8,1.22,1.68,3.49,3.93,5.19,3.38,3.12,2.19,3.05,1.89,3.45,2.62,1.48,3.27,1.62,2.05,1.53,0.71,2.28,1.48,1.25,2.09,1.22,1.5,0.91,1.21,1.7,1.88,1.16,1.12,6.57,4.46,4.04,1.76,6.26,4.31,4.21,1.85,1.45,4.19,2.9,1.48,1.9,2.0,0.67,2.47,1.09,1.78,1.15,0.87,1.44,2.17,3.75,2.38,3.26,1.03,0.85,1.19,1.26,0.05,0.96,0.45,1.39,5.08,2.52,2.97,1.59,2.48,1.3,4.44,8.52,8.27,4.1,3.6,2.5,3.35,6.44,3.73,14.56,10.7,11.12,12.93,12.5,13.64,8.94,4.44,7.13,1.97,5.87,4.13,3.3,5.92,15.98,12.31,7.63,11.84,5.38,4.87,3.54,6.27,4.42,3.57,1.92,1.9,3.78,3.21,6.38,8.06,4.21,3.38,2.44,4.58,3.88,1.95,4.69,3.85,2.02,3.19,1.47,1.97,2.85,1.67,2.62,3.7,2.24,10.79,32.11,13.47,11.69,8.58,5.44,3.62,7.77,4.84,2.55,4.38,2.31,4.15,2.43,3.4,2.05,1.5,1.92,3.56,1.74,3.97,0.93,3.87,2.03,5.9,3.52,2.79,5.12,2.81,1.92,2.67,6.48,2.74,4.19,5.68,11.15,14.94,20.97,48.43,17.29,8.82,13.95,14.14,7.21,14.37,4.93,7.96,10.57,6.25,8.46,7.27,7.21,4.58,6.22,15.67,12.85,7.79]},"a":{"y":[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],"n":[12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,10],"t":[66.06,116.23,120.37,132.28,102.27,75.97,90.91,85.21,82.53,87.32,98.38,113.98,94.24,94.01,115.33,117.86,102.74,113.77,105.58,107.47,75.26,86.03,166.36,145.99,158.01,170.41,189.07],"san":[1.61,1.8,1.5,1.33,0.91,0.51,1.3,1.49,0.93,1.06,2.12,1.97,2.78,1.48,3.45,1.66,1.81,3.8,9.01,7.25,3.99,2.82,8.96,2.65,3.82,15.35,8.69],"mil":[14.77,30.74,35.55,59.55,32.2,16.9,28.18,26.6,23.22,23.22,20.66,24.4,16.27,17.76,37.94,27.74,20.54,19.61,15.43,14.37,13.26,16.08,90.73,73.97,81.12,62.63,103.12],"dip":[25.74,26.66,28.52,24.93,20.79,21.57,23.53,24.72,23.82,25.63,31.54,30.79,28.81,28.25,29.66,30.93,31.86,46.54,51.5,50.73,31.55,31.52,29.63,34.58,35.81,53.94,43.21],"ter":[7.57,38.1,30.38,21.61,24.82,16.89,14.03,14.03,14.09,14.74,20.42,14.64,13.31,16.7,16.01,27.81,22.41,14.9,8.82,11.26,5.86,7.22,7.8,7.34,10.96,12.2,9.26],"otr":[16.38,18.94,24.42,24.86,23.55,20.09,23.86,18.37,20.47,22.67,23.64,42.18,33.07,29.82,28.27,29.72,26.13,28.92,20.82,23.86,20.6,28.38,29.24,27.45,26.3,26.28,24.79]},"k":{"avgPre":101.1,"avgPost":166.3,"san0017":1.75,"san25":15.35,"ratio":8.8,"share25":9.0,"shareApr25":27.0,"upPct":64}};
+var M = DATA.m, A = DATA.a, K = DATA.k;
+var NS = "http://www.w3.org/2000/svg";
+var MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+var MESL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function fmt(v,d){ return v.toLocaleString("es-AR",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d}); }
+function el(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function h(tag,cls,txt,parent){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; if(parent) parent.appendChild(e); return e; }
+function mlabel(s){ var p=s.split("-"); return MES[+p[1]-1]+" "+p[0]; }
+function mlabelL(s){ var p=s.split("-"); return MESL[+p[1]-1]+" de "+p[0]; }
+var css = getComputedStyle(document.getElementById("root"));
+function cv(n){ return css.getPropertyValue(n).trim(); }
+
+/* ---------- Events ---------- */
+var EV = [
+ {d:"2001-09", t:"Atentados del 11 de septiembre", x:"El terrorismo explica casi siete de cada diez puntos del índice ese mes. Es el pico de la primera década del siglo."},
+ {d:"2003-03", t:"Invasión de Irak", x:"Estados Unidos y sus aliados invaden Irak. El componente militar lleva el índice por encima de 240."},
+ {d:"2014-03", t:"Anexión de Crimea", x:"Rusia anexa Crimea y Occidente responde con las primeras sanciones contra Moscú. El componente económico empieza a despertar."},
+ {d:"2018-03", t:"Arranca la guerra comercial", x:"Washington anuncia aranceles al acero y al aluminio y prepara gravámenes contra China. El componente de sanciones y aranceles se cuadruplica en un mes."},
+ {d:"2019-05", t:"Escalada entre EE.UU. y China", x:"Estados Unidos sube al 25% los aranceles sobre importaciones chinas y pone a Huawei en su lista negra. El componente económico marca un nuevo máximo."},
+ {d:"2020-04", t:"Pandemia", x:"Con la atención puesta en el COVID-19, el índice cae a su mínimo desde 2000. La tensión no desaparece: deja de ser noticia."},
+ {d:"2022-03", t:"Rusia invade Ucrania", x:"Es el valor más alto desde 2000. La respuesta occidental, con sanciones financieras, congelamiento de reservas y embargos, lleva el componente económico a un récord de entonces."},
+ {d:"2023-10", t:"Ataque de Hamás y guerra en Gaza", x:"El conflicto en Medio Oriente vuelve a disparar el índice, que ya no regresa a su nivel normal."},
+ {d:"2025-04", t:"El “Día de la Liberación”", x:"EE.UU. anuncia aranceles “recíprocos” a casi todos sus socios. Por primera vez, el conflicto comercial pasa al centro de la escena: la coerción económica explica más de la cuarta parte del índice."},
+ {d:"2025-06", t:"Guerra de 12 días entre Israel e Irán", x:"Los bombardeos cruzados y el ataque de EE.UU. a instalaciones nucleares iraníes llevan el índice por encima de 200."},
+ {d:"2026-01", t:"Captura de Maduro", x:"Una operación militar de Estados Unidos en Caracas captura a Nicolás Maduro. Suben la tensión diplomática y el componente de golpes de Estado."},
+ {d:"2026-03", t:"Guerra con Irán y crisis en Ormuz", x:"EE.UU. e Israel atacan Irán y el tránsito por el estrecho de Ormuz queda casi paralizado. Es el segundo valor más alto desde 2000, detrás de marzo de 2022."}
+];
+var idx = {}; M.d.forEach(function(d,i){ idx[d]=i; });
+EV.forEach(function(e){ e.i = idx[e.d]; });
+var active = 8; // Día de la Liberación
+
+/* ---------- Chart 1 ---------- */
+var c1 = document.getElementById("c1"), svg1 = c1.querySelector("svg"), tip1 = c1.querySelector(".tip");
+var range = 2000, showSan = true;
+function startIndex(){ return idx[range+"-01"] != null ? idx[range+"-01"] : 0; }
+
+function draw1(){
+  while(svg1.childNodes.length>1) svg1.removeChild(svg1.lastChild);
+  var W = c1.clientWidth, narrow = W < 520, H = narrow ? 300 : 360;
+  var m = {l:34, r:10, t:30, b:26};
+  svg1.setAttribute("viewBox","0 0 "+W+" "+H); svg1.setAttribute("height",H);
+  var i0 = startIndex(), i1 = M.d.length-1;
+  var ymax = 0; for(var i=i0;i<=i1;i++) ymax=Math.max(ymax,M.t[i]);
+  ymax = Math.ceil(ymax*1.12/50)*50;
+  var iw = W-m.l-m.r, ih = H-m.t-m.b;
+  function X(i){ return m.l + (i-i0)/(i1-i0)*iw; }
+  function Y(v){ return m.t + ih - v/ymax*ih; }
+  var g = el("g",{},svg1);
+  // grid
+  for(var v=0; v<=ymax; v+=50){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===0?cv("--ink-3"):cv("--grid"),"stroke-width":1},g);
+    var tx = el("text",{x:m.l-6,y:Y(v)+4,"text-anchor":"end","class":"ax"},g); tx.textContent = v;
+  }
+  // x ticks
+  var years = +M.d[i1].slice(0,4) - range, step = years>14 ? (narrow?5:4) : (years>6 ? 2 : 1);
+  for(var yy=range; yy<=+M.d[i1].slice(0,4); yy+=step){
+    var ii = idx[yy+"-01"]; if(ii==null) continue;
+    el("line",{x1:X(ii),x2:X(ii),y1:Y(0),y2:Y(0)+4,stroke:cv("--ink-3")},g);
+    var t = el("text",{x:X(ii),y:H-6,"text-anchor":"middle","class":"ax"},g); t.textContent = yy;
+  }
+  // baseline 100
+  el("line",{x1:m.l,x2:W-m.r,y1:Y(100),y2:Y(100),stroke:cv("--ink-2"),"stroke-width":1,"stroke-dasharray":"3 3"},g);
+  // sanctions area
+  if(showSan){
+    var p = "M"+X(i0)+","+Y(0);
+    for(i=i0;i<=i1;i++) p += "L"+X(i).toFixed(1)+","+Y(M.s[i]).toFixed(1);
+    p += "L"+X(i1)+","+Y(0)+"Z";
+    el("path",{d:p,fill:cv("--s-san"),"fill-opacity":0.9},g);
+  }
+  // regime averages
+  var iPost = idx["2022-02"];
+  var postX0 = Math.max(X(iPost), m.l);
+  el("line",{x1:postX0,x2:W-m.r,y1:Y(K.avgPost),y2:Y(K.avgPost),stroke:cv("--accent"),"stroke-width":1.5,"stroke-dasharray":"6 4"},g);
+  // main line
+  var d = "";
+  for(i=i0;i<=i1;i++) d += (i===i0?"M":"L")+X(i).toFixed(1)+","+Y(M.t[i]).toFixed(1);
+  el("path",{d:d,fill:"none",stroke:cv("--line"),"stroke-width":narrow?1.5:1.8,"stroke-linejoin":"round"},g);
+  // post-2022 label
+  // crosshair layer
+  var cross = el("line",{y1:m.t,y2:Y(0),stroke:cv("--ink-3"),"stroke-width":1,opacity:0},g);
+  var dot = el("circle",{r:4,fill:cv("--line"),stroke:"#fff","stroke-width":2,opacity:0},g);
+  var hit = el("rect",{x:m.l,y:m.t,width:iw,height:ih,fill:"transparent"},g);
+  function move(ev){
+    var r = svg1.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+    var i = Math.round(i0 + (px-m.l)/iw*(i1-i0)); i = Math.max(i0,Math.min(i1,i));
+    cross.setAttribute("x1",X(i)); cross.setAttribute("x2",X(i)); cross.setAttribute("opacity",1);
+    dot.setAttribute("cx",X(i)); dot.setAttribute("cy",Y(M.t[i])); dot.setAttribute("opacity",1);
+    tip1.textContent = "";
+    h("div","h",mlabel(M.d[i]),tip1);
+    var r1 = h("div","r",null,tip1); var k1=h("i",null,null,r1); k1.style.borderColor=cv("--line"); h("b",null,fmt(M.t[i]),r1); h("span",null,"Índice total",r1);
+    if(showSan){ var r2 = h("div","r",null,tip1); var k2=h("i",null,null,r2); k2.style.borderColor=cv("--s-san"); h("b",null,fmt(M.s[i]),r2); h("span",null,"Sanciones ("+fmt(100*M.s[i]/M.t[i],0)+"% del total)",r2); }
+    var tx = X(i) * (r.width / W), tw = tip1.offsetWidth;
+    tip1.style.left = (tx + 14 + tw > r.width ? tx - tw - 14 : tx + 14) + "px";
+    tip1.style.top = Math.max(0, Y(M.t[i]) * (r.height/H) - 30) + "px";
+    tip1.style.opacity = 1;
+  }
+  function leave(){ cross.setAttribute("opacity",0); dot.setAttribute("opacity",0); tip1.style.opacity = 0; }
+  hit.addEventListener("pointermove",move); hit.addEventListener("pointerleave",leave);
+  // event markers (on top)
+  var R = narrow ? 8.5 : 9.5, placed = [];
+  EV.forEach(function(e,k){
+    if(e.i < i0) return;
+    var cx = X(e.i), cy = Y(M.t[e.i]) - R - 5, moved = true;
+    while(moved){ moved = false; placed.forEach(function(p){ if(Math.abs(p[0]-cx) < 2*R+3 && Math.abs(p[1]-cy) < 2*R+3){ cy = p[1] - 2*R - 4; moved = true; } }); }
+    placed.push([cx,cy]);
+    var on = k===active;
+    var gg = el("g",{"class":"ev",tabindex:0,role:"button","aria-label":"Hito "+(k+1)+": "+e.t+", "+mlabel(e.d)},g);
+    el("line",{x1:cx,x2:cx,y1:cy+R,y2:Y(M.t[e.i])-1,stroke:on?cv("--accent"):cv("--ink-2"),"stroke-width":1},gg);
+    el("circle",{"class":"ring",cx:cx,cy:cy,r:on?R+2:R,fill:on?cv("--accent"):"#fff",stroke:on?cv("--accent"):cv("--line"),"stroke-width":1.5},gg);
+    var tt = el("text",{x:cx,y:cy+4,"text-anchor":"middle",style:"font-size:"+(narrow?10:11)+"px;font-weight:700;fill:"+(on?"#fff":cv("--line"))},gg); tt.textContent = k+1;
+    el("circle",{cx:cx,cy:cy,r:16,fill:"transparent"},gg); // larger hit target
+    gg.addEventListener("click",function(){ setActive(k); });
+    gg.addEventListener("keydown",function(ev){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); setActive(k, true); } });
+  });
+  postSize();
+}
+
+function card(){
+  var e = EV[active], i = e.i;
+  document.getElementById("evWhen").textContent = mlabelL(e.d);
+  document.getElementById("evTitle").textContent = e.t;
+  document.getElementById("evText").textContent = e.x;
+  document.getElementById("evStat").textContent = "Índice: "+fmt(M.t[i])+" · Sanciones y coerción económica: "+fmt(M.s[i])+" puntos ("+fmt(100*M.s[i]/M.t[i],0)+"% del total)";
+  document.getElementById("evCount").textContent = (active+1)+" / "+EV.length;
+}
+function setActive(k, keepFocus){
+  active = (k + EV.length) % EV.length;
+  if(EV[active].i < startIndex()) setRange(2000, true);
+  draw1(); card();
+  if(keepFocus){ var n = svg1.querySelectorAll(".ev"); var off = EV.filter(function(e){return e.i<startIndex();}).length; if(n[active-off]) n[active-off].focus(); }
+}
+document.getElementById("evPrev").onclick = function(){ setActive(active-1); };
+document.getElementById("evNext").onclick = function(){ setActive(active+1); };
+function setRange(r, silent){
+  range = r;
+  document.querySelectorAll("[data-r]").forEach(function(b){ b.setAttribute("aria-pressed", String(+b.dataset.r===r)); });
+  if(!silent) draw1();
+}
+document.querySelectorAll("[data-r]").forEach(function(b){
+  b.onclick = function(){
+    setRange(+b.dataset.r);
+    if(EV[active].i < startIndex()){ for(var k=0;k<EV.length;k++){ if(EV[k].i>=startIndex()){ active=k; break; } } draw1(); card(); }
+  };
+});
+document.getElementById("showSan").onchange = function(){ showSan = this.checked; document.getElementById("lgSan").style.opacity = showSan?1:.35; draw1(); };
+
+/* ---------- Chart 2 ---------- */
+var CATS = [
+ {k:"san", n:"Sanciones y coerción económica", c:"--s-san"},
+ {k:"mil", n:"Conflicto militar", c:"--s-mil"},
+ {k:"dip", n:"Tensión diplomática", c:"--s-dip"},
+ {k:"ter", n:"Terrorismo", c:"--s-ter"},
+ {k:"otr", n:"Otros", c:"--s-otr"}
+];
+var lg2 = document.getElementById("lg2");
+CATS.forEach(function(c){ var s=h("span",null,null,lg2); var b=h("i","bx",null,s); b.style.background=cv(c.c); s.appendChild(document.createTextNode(c.n)); });
+var c2 = document.getElementById("c2"), svg2 = c2.querySelector("svg"), tip2 = c2.querySelector(".tip");
+var unit = "pts";
+function topRounded(x,y,w,hh,r){ r=Math.min(r,hh,w/2); return "M"+x+","+(y+hh)+"V"+(y+r)+"Q"+x+","+y+" "+(x+r)+","+y+"H"+(x+w-r)+"Q"+(x+w)+","+y+" "+(x+w)+","+(y+r)+"V"+(y+hh)+"Z"; }
+function draw2(){
+  while(svg2.childNodes.length>1) svg2.removeChild(svg2.lastChild);
+  var W = c2.clientWidth, narrow = W<520, H = narrow?300:350, m={l:34,r:6,t:34,b:26};
+  svg2.setAttribute("viewBox","0 0 "+W+" "+H); svg2.setAttribute("height",H);
+  var n = A.y.length, iw=W-m.l-m.r, ih=H-m.t-m.b, bw = iw/n, gap = Math.max(2, bw*0.22);
+  var ymax = unit==="pct" ? 100 : Math.ceil(Math.max.apply(null,A.t)*1.1/50)*50;
+  function Y(v){ return m.t+ih-v/ymax*ih; }
+  var g = el("g",{},svg2);
+  var stp = unit==="pct"?25:50;
+  for(var v=0; v<=ymax; v+=stp){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:v===0?cv("--ink-3"):cv("--grid")},g);
+    var t=el("text",{x:m.l-6,y:Y(v)+4,"text-anchor":"end","class":"ax"},g); t.textContent = v+(unit==="pct"?"%":"");
+  }
+  if(unit==="pts"){
+    el("line",{x1:m.l,x2:W-m.r,y1:Y(100),y2:Y(100),stroke:cv("--ink-2"),"stroke-dasharray":"3 3"},g);
+  }
+  for(var j=0;j<n;j++){
+    var x = m.l + j*bw + gap/2, w = bw-gap, base = 0, tot = A.t[j];
+    var col = el("g",{tabindex:0,role:"img","aria-label":String(A.y[j])},g);
+    CATS.forEach(function(c,ci){
+      var val = A[c.k][j], vv = unit==="pct" ? 100*val/tot : val;
+      var y0 = Y(base), y1 = Y(base+vv), hh = y0-y1 - (ci>0?2:0);
+      if(hh>0.3){
+        if(ci===CATS.length-1) el("path",{d:topRounded(x,y1,w,hh,Math.min(3,w/2)),fill:cv(c.c)},col);
+        else el("rect",{x:x,y:y1,width:w,height:hh,fill:cv(c.c)},col);
+      }
+      base += vv;
+    });
+    var yl = A.y[j];
+    if(j===n-1 || (narrow ? yl%5===0 : yl%2===0)){
+      var tx=el("text",{x:x+w/2,y:H-6,"text-anchor":"middle","class":"ax"},g); tx.textContent = (yl===2026?"2026*":(narrow?"’"+String(yl).slice(2):yl));
+    }
+    var hr = el("rect",{x:m.l+j*bw,y:m.t,width:bw,height:ih,fill:"transparent"},col);
+    (function(j,x,w,col){
+      function show(ev){
+        col.style.opacity = 1;
+        tip2.textContent="";
+        h("div","h",A.y[j]+(A.n[j]<12?" (ene–oct)":"")+" · índice "+fmt(A.t[j]),tip2);
+        CATS.slice().reverse().forEach(function(c){
+          var r=h("div","r",null,tip2); var k=h("i",null,null,r); k.style.borderColor=cv(c.c);
+          var val=A[c.k][j]; h("b",null, unit==="pct"? fmt(100*val/A.t[j],0)+"%" : fmt(val), r); h("span",null,c.n,r);
+        });
+        var r = svg2.getBoundingClientRect(), sx = r.width/W, tw = tip2.offsetWidth;
+        var cx = (x+w/2)*sx; tip2.style.left = (cx+12+tw>r.width ? cx-tw-12 : cx+12)+"px"; tip2.style.top = (m.t*(r.height/H))+"px"; tip2.style.opacity=1;
+        svg2.querySelectorAll("g[tabindex]").forEach(function(o){ o.style.opacity = o===col?1:.45; });
+      }
+      function hide(){ tip2.style.opacity=0; svg2.querySelectorAll("g[tabindex]").forEach(function(o){ o.style.opacity=1; }); }
+      col.addEventListener("pointermove",show); col.addEventListener("pointerleave",hide);
+      col.addEventListener("focus",show); col.addEventListener("blur",hide);
+    })(j,x,w,col);
+  }
+  // annotation 2025 sanctions
+  var j25 = A.y.indexOf(2025), x25 = m.l + j25*bw + bw/2;
+  var v25 = unit==="pct" ? 100*A.san[j25]/A.t[j25] : A.san[j25];
+  var ytop = unit==="pct" ? Y(100) : Y(A.t[j25]);
+  var ay = m.t - 14;
+  el("line",{x1:x25,x2:x25,y1:ay+4,y2:ytop-3,stroke:cv("--ink-2")},g);
+  var at = el("text",{x:x25,y:ay,"text-anchor":"end","class":"ax",style:"fill:"+cv("--ink")+";font-weight:600"},g);
+  at.textContent = narrow ? "2025: récord de sanciones (" + (unit==="pct"? fmt(v25,0)+"%":fmt(v25,0)+" pts") + ")"
+                          : "2025: récord del componente de sanciones y aranceles (" + (unit==="pct"? fmt(v25,0)+"% del índice":fmt(v25,1)+" pts") + ")";
+  postSize();
+}
+document.querySelectorAll("[data-u]").forEach(function(b){
+  b.onclick = function(){ unit=b.dataset.u; document.querySelectorAll("[data-u]").forEach(function(o){ o.setAttribute("aria-pressed",String(o===b)); }); draw2(); };
+});
+
+/* ---------- Tabs ---------- */
+var tabs = [document.getElementById("t1"),document.getElementById("t2")];
+function selTab(t){
+  tabs.forEach(function(x){ var on=x===t; x.setAttribute("aria-selected",String(on)); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute("aria-controls")).hidden=!on; });
+  if(t===tabs[1]) draw2(); else draw1();
+}
+tabs.forEach(function(t,i){
+  t.onclick=function(){ selTab(t); };
+  t.onkeydown=function(e){ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){ var o=tabs[1-i]; o.focus(); selTab(o); } };
+});
+
+/* ---------- Embed sizing ---------- */
+function postSize(){
+  try{ if(window.parent!==window) window.parent.postMessage({type:"embed-size",height:document.documentElement.scrollHeight},"*"); }catch(e){}
+}
+var lastW = 0;
+function onResize(){ var w=c1.clientWidth||c2.clientWidth; if(Math.abs(w-lastW)<2) return; lastW=w; if(!document.getElementById("p1").hidden) draw1(); else draw2(); }
+if(window.ResizeObserver) new ResizeObserver(onResize).observe(document.getElementById("root")); else window.addEventListener("resize",onResize);
+
+document.getElementById("lgPost").textContent = fmt(K.avgPost,0);
+draw1(); card();
+})();
+</script>
+</body>
+</html>
