@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riesgo país, Merval y dólar: primera semana de diciembre</title>
+<style>
+  :root{
+    color-scheme:light;
+    --navy:#0F2A4A; --ink:#1A1A1A; --ink2:#4A4F57; --ink3:#7A808A;
+    --grid:#E3E6EA; --axis:#9AA1AB; --bg:#FFFFFF; --band:#F5F7F9;
+    --pos:#2F7D4F; --neg:#C0392B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 28px}
+  .topbar{display:flex;align-items:center;gap:10px;border-top:4px solid var(--navy);padding-top:10px}
+  .tag{background:var(--navy);width:34px;height:10px}
+  .kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy);font-weight:700}
+  h1{font-size:24px;line-height:1.2;margin:10px 0 14px;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}
+  .kpi{font:inherit;text-align:left;color:inherit;background:#fff;border:0;border-top:3px solid var(--c);padding:8px 8px;cursor:pointer;border-radius:0 0 4px 4px;transition:background .12s}
+  .kpi:hover{background:#F7F9FB}
+  .kpi.on{background:#F2F5F8}
+  .kpi .n{font-size:13px;color:var(--ink2);font-weight:500}
+  .kpi .v{font-size:22px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kpi .s{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+  .kpi .s b.up{color:var(--pos)} .kpi .s b.dn{color:var(--neg)}
+  .picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px}
+  .plabel{font-size:13px;font-weight:700}
+  .seg{display:inline-flex;border:1.5px solid var(--navy);border-radius:6px;overflow:hidden;max-width:100%}
+  .seg button{font:inherit;font-size:13.5px;font-weight:500;padding:8px 13px;min-height:40px;border:0;background:#fff;color:var(--navy);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+  .seg button+button{border-left:1.5px solid var(--navy)}
+  .seg button:hover{background:#EEF2F7}
+  .seg button.on{background:var(--navy);color:#fff}
+  .seg button i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;display:inline-block;flex:none}
+  .seg button.on i{background:#fff}
+  .seg button:focus-visible{outline:2px solid #2B93B8;outline-offset:-3px}
+  .sub{font-size:13px;color:var(--ink2);margin:0 0 6px}
+  .chart{position:relative;width:100%}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  .tt{position:absolute;pointer-events:none;background:#fff;border:1px solid #CDD2D8;border-radius:4px;
+      box-shadow:0 2px 8px rgba(0,0,0,.12);padding:8px 10px;font-size:12.5px;min-width:190px;opacity:0;transition:opacity .08s;z-index:3}
+  .tt .d{font-weight:700;margin-bottom:4px}
+  .tt .r{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;line-height:1.55}
+  .tt .r span:first-child{display:flex;align-items:center;gap:6px;color:var(--ink2)}
+  .tt .r i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+  .tt .r b{font-weight:600}
+  .tt .m{font-size:11.5px;color:var(--ink3)}
+  .tt b.up{color:var(--pos)} .tt b.dn{color:var(--neg)}
+  .tt .nd{font-size:11.5px;color:var(--ink3);font-style:italic;max-width:220px}
+  .hint{font-size:12px;color:var(--ink3);margin:6px 0 0}
+  .note{font-size:12px;color:var(--ink3);line-height:1.45;margin-top:18px;border-top:1px solid var(--grid);padding-top:8px}
+  .note b{color:var(--ink2);font-weight:600}
+  @media (max-width:560px){
+    h1{font-size:20px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kpi .v{font-size:19px}
+    .seg{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .seg button{justify-content:center;padding:8px 6px;font-size:12.5px}
+    .seg button+button{border-left:0}
+    .seg button:nth-child(even){border-left:1.5px solid var(--navy)}
+    .seg button:nth-child(n+3){border-top:1.5px solid var(--navy)}
+    .seg button i{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><div class="tag"></div><div class="kicker">Mercados · Argentina</div></div>
+  <h1>El riesgo país bajó 37 puntos en la semana y el Merval subió 1,4% en dólares</h1>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="picker">
+    <span class="plabel">Ver en el gráfico:</span>
+    <div class="seg" id="seg" role="tablist" aria-label="Indicador del gráfico"></div>
+  </div>
+  <p class="sub" id="sub"></p>
+  <div class="chart" id="w1"><svg id="c1" aria-label="Evolución diaria del indicador seleccionado desde fines de octubre hasta el 4 de diciembre"></svg><div class="tt" id="t1"></div></div>
+  <p class="hint">Pasá el cursor (o tocá) sobre el gráfico para ver el dato de cada día. Las franjas grises separan las semanas.</p>
+
+  <div class="note"><b>Fuente:</b> J.P. Morgan (riesgo país) y BYMA (S&amp;P Merval).</div>
+</div>
+
+<script>
+{
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIAS=["dom","lun","mar","mié","jue","vie","sáb"];
+const MESL=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const fmt=(v,d=2)=>v.toLocaleString("es-AR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sgn=(v,d=2)=>(v>0?"+":v<0?"−":"")+fmt(Math.abs(v),d);
+const dShort=s=>{const x=pd(s);return x.getDate()+" "+MES[x.getMonth()]};
+const dLong=s=>{const x=pd(s);return DIAS[x.getDay()]+" "+x.getDate()+" de "+MESL[x.getMonth()]};
+const cls=v=>v>=0?"up":"dn";
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+
+// Ruedas de noviembre y primera semana de diciembre. El primer punto es el cierre de octubre (30/10), derivado de las variaciones mensuales informadas.
+const DATES=["2026-10-30",
+ "2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06",
+ "2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13",
+ "2026-11-16","2026-11-17","2026-11-18","2026-11-19","2026-11-20",
+ "2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27",
+ "2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04"];
+const WK=DATES.indexOf("2026-11-27"); // cierre de la semana anterior
+const RP =[787, 805,831,852,925,939, 873,853,852,829,830, 855,854,848,931,1070, 1027,1096,1067,null,960, 985,969,996,984,923];
+const MP =[85689/(1-0.0694), 89026.48,90446.71,88238.32,84594.69,84093.11, null,null,83384.77,82526.71,85096.00,
+           80474.97,82391.79,82331.22,80774.96,80961.47, null,81138.92,81643.14,84357.49,83719.00, 85689.00,83894.14,83528.19,81288.41,83580.00];
+const MU =[48.64/(1-0.1262), 53.83,54.04,52.65,50.39,50.24, null,null,50.10,49.15,50.73,
+           47.93,48.57,47.55,46.33,45.00, null,45.18,45.89,46.01,47.06, 48.64,47.89,47.48,46.67,47.73];
+const CCL=[1761.55/1.065, 1653.97,1673.75,1675.87,1678.70,1673.76, null,null,1664.42,1679.19,1677.53,
+           1678.92,1696.41,1717.06,1743.48,1799.14, 1722.00,1795.98,1779.20,1833.27,1779.00, 1761.55,1751.89,1759.10,1741.67,1751.00];
+const NOTES={
+  RP:{19:"Sin cotización: feriado de Acción de Gracias en EE.UU."},
+  MV:{6:"Sin dato de cierre para esta rueda.",7:"Sin dato de cierre para esta rueda.",16:"Sin operaciones: feriado nacional en la Argentina."},
+  CCL:{6:"Sin dato de cierre para esta rueda.",7:"Sin dato de cierre para esta rueda."}
+};
+const lastOf=a=>{for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return a[i]};
+const prevOf=(a,i)=>{for(let j=i-1;j>=0;j--)if(a[j]!=null)return a[j];return null};
+// inicio de cada semana (índice del lunes) → base semanal = último dato anterior a ese lunes
+const MONDAYS=DATES.map((d,i)=>pd(d).getDay()===1?i:-1).filter(i=>i>0);
+const weekStart=i=>{let s=0;MONDAYS.forEach(m=>{if(m<=i)s=m});return s};
+
+const pctTxt=(a,d=1)=>{const p=(lastOf(a)/a[WK]-1)*100;return `semana <b class="${cls(p)}">${sgn(p,d)}%</b>`};
+const monthBase=i=>{const m=pd(DATES[i]).getMonth();let j=i;while(j>0&&pd(DATES[j]).getMonth()===m)j--;return j};
+const IND=[
+  {k:"RP",short:"Riesgo país",name:"Riesgo país",hex:"#1F4E9E",raw:RP,notes:NOTES.RP,sub:"Riesgo país · en puntos básicos, cierre diario",
+   big:v=>fmt(v,0)+" pb", month:a=>{const d=lastOf(a)-a[WK];return `semana <b class="${cls(-d)}">${sgn(d,0)} pb (${sgn((lastOf(a)/a[WK]-1)*100,1)}%)</b>`},
+   y:t=>fmt(t,0), val:v=>fmt(v,0)+" pb", pts:true, good:-1},
+  {k:"MP",short:"Merval en $",name:"Merval en pesos",hex:"#2B93B8",raw:MP,notes:NOTES.MV,sub:"S&P Merval en pesos · cierre diario",
+   big:v=>fmt(v,0), month:a=>pctTxt(a,2), y:t=>fmt(t,0), val:v=>fmt(v,2), good:1},
+  {k:"MU",short:"Merval en u$s",name:"Merval en dólares",hex:"#1F4E9E",raw:MU,notes:NOTES.MV,sub:"S&P Merval en dólares (al dólar CCL) · cierre diario",
+   big:v=>fmt(v,2), month:a=>pctTxt(a,2), y:t=>fmt(t,t%1?1:0), val:v=>"u$s "+fmt(v,2), good:1},
+  {k:"CCL",short:"Dólar CCL",name:"Dólar CCL",hex:"#6B4FA0",raw:CCL,notes:NOTES.CCL,sub:"Dólar contado con liquidación implícito en el Merval · en pesos",
+   big:v=>"$"+fmt(v,2), month:a=>{const p=(lastOf(a)/a[WK]-1)*100;return `semana <b>${sgn(p,1)}%</b>`}, y:t=>fmt(t,0), val:v=>"$"+fmt(v,2), good:0}
+];
+let cur=0;
+const kp=document.getElementById("kpis");
+kp.innerHTML=IND.map(d=>`<button class="kpi" title="Ver en el gráfico" style="--c:${d.hex}"><div class="n">${d.name}</div><div class="v">${d.big(lastOf(d.raw))}</div><div class="s">${d.month(d.raw)}</div></button>`).join("");
+const tiles=[...kp.querySelectorAll(".kpi")];
+tiles.forEach((b,k)=>b.onclick=()=>{cur=k;draw()});
+const sg=document.getElementById("seg");
+sg.innerHTML=IND.map(d=>`<button role="tab"><i></i>${d.short}</button>`).join("");
+const tabs=[...sg.querySelectorAll("button")];
+tabs.forEach((b,k)=>b.onclick=()=>{cur=k;draw()});
+sg.addEventListener("keydown",e=>{ if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+  cur=(cur+(e.key==="ArrowRight"?1:IND.length-1))%IND.length; draw(); tabs[cur].focus(); });
+
+function niceTicks(min,max,n){const span=max-min,step0=span/n,mag=Math.pow(10,Math.floor(Math.log10(step0)));
+  const step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>span/s<=n)||10*mag;
+  const t=[];for(let v=Math.floor(min/step)*step;v<=max+1e-9;v+=step)t.push(+v.toFixed(6));return t}
+
+function smoothPath(pts){
+  const n=pts.length; if(n<3) return pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1)).join("");
+  const dx=[],m=[],t=[];
+  for(let i=0;i<n-1;i++){dx[i]=pts[i+1][0]-pts[i][0];m[i]=(pts[i+1][1]-pts[i][1])/dx[i]}
+  t[0]=m[0]; t[n-1]=m[n-2];
+  for(let i=1;i<n-1;i++) t[i]= m[i-1]*m[i]<=0 ? 0 : 3*(dx[i-1]+dx[i])/((2*dx[i]+dx[i-1])/m[i-1]+(dx[i]+2*dx[i-1])/m[i]);
+  let d="M"+pts[0][0].toFixed(1)+","+pts[0][1].toFixed(1);
+  for(let i=0;i<n-1;i++){const h=dx[i]/3;
+    d+="C"+(pts[i][0]+h).toFixed(1)+","+(pts[i][1]+t[i]*h).toFixed(1)+" "+(pts[i+1][0]-h).toFixed(1)+","+(pts[i+1][1]-t[i+1]*h).toFixed(1)+" "+pts[i+1][0].toFixed(1)+","+pts[i+1][1].toFixed(1);}
+  return d;
+}
+
+function drawSel(){
+  const d=IND[cur], A=d.raw;
+  tabs.forEach((b,k)=>{b.classList.toggle("on",k===cur);b.setAttribute("aria-selected",k===cur);b.tabIndex=k===cur?0:-1});
+  tiles.forEach((b,k)=>b.classList.toggle("on",k===cur));
+  document.getElementById("sub").textContent=d.sub;
+
+  const wrap=document.getElementById("w1"), svg=document.getElementById("c1"), tt=document.getElementById("t1");
+  const W=wrap.clientWidth, H=Math.max(270,Math.min(380,W*0.5)), narrow=W<560;
+  const M={t:14,r:narrow?70:92,b:30,l:narrow?44:54};
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.innerHTML="";
+  let lo=Infinity,hi=-Infinity; A.forEach(v=>{if(v!=null){lo=Math.min(lo,v);hi=Math.max(hi,v)}});
+  const pad=(hi-lo)*0.1; lo-=pad; hi+=pad;
+  const ticks=niceTicks(lo,hi,narrow?5:6); lo=Math.min(lo,ticks[0]); hi=Math.max(hi,ticks[ticks.length-1]);
+  const N=DATES.length, x=i=>M.l+(W-M.l-M.r)*i/(N-1), y=v=>M.t+(H-M.t-M.b)*(hi-v)/(hi-lo), step=(W-M.l-M.r)/(N-1);
+  const g=el("g",{},svg);
+  // franjas semanales alternadas
+  [0,...MONDAYS].forEach((m,k)=>{ if(k===0||k%2)return;
+    const a=k===0?0:m, b=(MONDAYS[k]??N)-1;
+    el("rect",{x:Math.max(M.l,x(a)-step/2),y:M.t,width:Math.min(W-M.r,x(b)+step/2)-Math.max(M.l,x(a)-step/2),height:H-M.t-M.b,fill:"var(--band)"},g);
+  });
+  ticks.forEach(t=>{
+    el("line",{x1:M.l,x2:W-M.r,y1:y(t),y2:y(t),stroke:"var(--grid)"},g);
+    const tx=el("text",{x:M.l-6,y:y(t)+4,"text-anchor":"end","font-size":11.5,fill:"var(--ink3)"},g); tx.textContent=d.y(t);
+  });
+  el("line",{x1:M.l,x2:W-M.r,y1:H-M.b,y2:H-M.b,stroke:"var(--axis)"},g);
+  let lastLX=-1e9;
+  [0,...MONDAYS,N-1].forEach(i=>{
+    if(x(i)-lastLX<(narrow?40:46)) return;
+    if(i===N-1 && narrow) return;
+    lastLX=x(i);
+    el("line",{x1:x(i),x2:x(i),y1:H-M.b,y2:H-M.b+4,stroke:"var(--axis)"},g);
+    const tx=el("text",{x:x(i),y:H-M.b+17,"text-anchor":"middle","font-size":11.5,fill:"var(--ink3)"},g);
+    tx.textContent=dShort(DATES[i]);
+  });
+  // tramos punteados sobre los días sin dato
+  for(let i=1;i<N;i++){ if(A[i]==null && A[i-1]!=null){ let j=i; while(j<N&&A[j]==null)j++; if(j<N)
+    el("line",{x1:x(i-1),y1:y(A[i-1]),x2:x(j),y2:y(A[j]),stroke:d.hex,"stroke-width":1.6,"stroke-dasharray":"3 4",opacity:.7},g); } }
+  let seg=[]; const flush=()=>{ if(seg.length>1) el("path",{d:smoothPath(seg),fill:"none",stroke:d.hex,"stroke-width":2.4,"stroke-linecap":"round"},g); seg=[]; };
+  A.forEach((v,i)=>{ if(v==null) flush(); else seg.push([x(i),y(v)]); }); flush();
+  A.forEach((v,i)=>{ if(v!=null) el("circle",{cx:x(i),cy:y(v),r:narrow?2.2:2.8,fill:d.hex,stroke:"#fff","stroke-width":1.2},g); });
+  // primer y último valor
+  el("circle",{cx:x(N-1),cy:y(lastOf(A)),r:4.5,fill:d.hex,stroke:"#fff","stroke-width":2},g);
+  const t1=el("text",{x:W-M.r+9,y:y(lastOf(A))-1,"font-size":11.5,"font-weight":700,fill:"var(--ink)"},g); t1.textContent=dShort(DATES[N-1]);
+  const t2=el("text",{x:W-M.r+9,y:y(lastOf(A))+12,"font-size":11.5,fill:"var(--ink2)"},g); t2.textContent=d.val(lastOf(A));
+
+  // interacción
+  const cross=el("line",{y1:M.t,y2:H-M.b,stroke:"#1A1A1A","stroke-width":1,opacity:0},svg);
+  const dot=el("circle",{r:5.5,fill:d.hex,stroke:"#fff","stroke-width":2,opacity:0},svg);
+  const hit=el("rect",{x:M.l-10,y:0,width:W-M.l-M.r+20,height:H-M.b,fill:"transparent",style:"cursor:crosshair"},svg);
+  const chg=(v,p)=>{ if(p==null) return "—"; const pc=(v/p-1)*100;
+    const tone= d.good===0 ? "" : cls(d.good*pc);
+    return d.pts ? `<b class="${tone}">${sgn(v-p,0)} pb</b> · ${sgn(pc,1)}%` : `<b class="${tone}">${sgn(pc,1)}%</b>`; };
+  const move=ev=>{
+    const r=svg.getBoundingClientRect(), px=((ev.touches?ev.touches[0].clientX:ev.clientX)-r.left)*W/r.width;
+    let i=Math.round((px-M.l)/(W-M.l-M.r)*(N-1)); i=Math.max(0,Math.min(N-1,i));
+    const v=A[i], xi=x(i);
+    cross.setAttribute("x1",xi);cross.setAttribute("x2",xi);cross.setAttribute("opacity",.3);
+    if(v!=null){dot.setAttribute("cx",xi);dot.setAttribute("cy",y(v));dot.setAttribute("opacity",1)} else dot.setAttribute("opacity",0);
+    let html=`<div class="d">${dLong(DATES[i])}${i===0?" · cierre de octubre":""}</div>`;
+    if(v==null) html+=`<div class="r" style="--c:${d.hex}"><span><i></i>${d.name}</span><b>—</b></div><div class="nd">${d.notes[i]||"Sin dato."}</div>`;
+    else {
+      html+=`<div class="r" style="--c:${d.hex}"><span><i></i>${d.name}</span><b>${d.val(v)}</b></div>`;
+      if(i>0){
+        const ws=weekStart(i), wb=prevOf(A,ws||1);
+        html+=`<div class="r m"><span style="padding-left:15px">día</span><span>${chg(v,prevOf(A,i))}</span></div>
+               <div class="r m"><span style="padding-left:15px">semana</span><span>${chg(v,wb)}</span></div>
+               <div class="r m"><span style="padding-left:15px">mes</span><span>${chg(v,A[monthBase(i)])}</span></div>`;
+      }
+    }
+    tt.innerHTML=html; tt.style.opacity=1;
+    const tw=tt.offsetWidth, cx=xi*r.width/W;
+    let left= cx+14+tw>r.width ? cx-tw-14 : cx+14; if(left<0) left=Math.max(0,(r.width-tw)/2);
+    tt.style.left=left+"px"; tt.style.top=(M.t+4)+"px";
+  };
+  const out=()=>{tt.style.opacity=0;cross.setAttribute("opacity",0);dot.setAttribute("opacity",0)};
+  hit.addEventListener("mousemove",move); hit.addEventListener("touchstart",move,{passive:true});
+  hit.addEventListener("touchmove",move,{passive:true}); hit.addEventListener("mouseleave",out);
+}
+
+const draw=()=>drawSel();
+let rt; window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(draw,120)});
+draw();
+}
+</script>
+</body>
+</html>
